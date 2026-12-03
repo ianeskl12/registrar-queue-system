@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Queue — Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+    <main>
+        <header class="admin-header">
+    <div class="admin-brand">
+        <img
+            src="/images/school-logo.jpg"
+            alt="ICCT Colleges logo"
+            class="school-logo"
+>
+
+        <div>
+            <p class="admin-eyebrow">REGISTRAR QUEUE SYSTEM</p>
+            <h1>Administration Dashboard</h1>
+            <p class="admin-description">
+                Manage student queues and monitor service status.
+            </p>
+        </div>
+    </div>
+
+    <nav class="admin-navigation" aria-label="Admin navigation">
+        <a href="/">Student Page</a>
+        <div class="admin-account">
+    <button
+        type="button"
+        id="account-toggle"
+        class="account-toggle"
+        aria-label="Open admin account menu"
+        aria-expanded="false"
+        aria-controls="account-menu"
+    >
+        <svg width="22" height="22" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+        </svg>
+    </button>
+
+    <div id="account-menu" class="account-menu" hidden>
+        <p>Administrator</p>
+        <button type="button" id="logout">Logout</button>
+    </div>
+ </div>
+    </nav>
+</header>
+
+<div class="overview-heading">
+    <h2>Queue Overview</h2>
+    <span class="refresh-indicator">Auto-refresh enabled · 5s</span>
+</div>
+
+        <section class="dashboard-stats" aria-label="Queue overview">
+    <div class="stat-card stat-total">
+        <span>Total Records</span>
+        <strong id="total-count">—</strong>
+    </div>
+
+    <div class="stat-card stat-waiting">
+        <span>Waiting</span>
+        <strong id="waiting-count">—</strong>
+    </div>
+
+    <div class="stat-card stat-serving">
+        <span>Serving</span>
+        <strong id="serving-count">—</strong>
+    </div>
+
+    <div class="stat-card stat-completed">
+        <span>Completed</span>
+        <strong id="completed-count">—</strong>
+    </div>
+  </section> 
+
+        <section id="serving-section">
+            <h2>Now Serving</h2>
+            <p id="now-serving" aria-live="polite">
+               Loading current queue number...
+            </p>
+
+            <button type="button" id="call-next">Call Next</button>
+            <button type="button" id="complete-current">
+                Complete Current
+            </button>
+
+            <p id="serving-message" aria-live="polite"></p>
+        </section>
+
+        <section id="queue-section">
+            <h2>Queue List</h2>
+            <button type="button" id="refresh-queue">
+                Refresh List
+            </button>
+
+            <p id="queue-message" aria-live="polite"></p>
+            <div class="queue-filters">
+        <div>
+            <label for="date-filter">Date registered (PH)</label>
+            <input type="date" id="date-filter">
+       </div>
+    <div>
+        <label for="queue-search">Search student or queue number</label>
+        <input
+            type="search"
+            id="queue-search"
+            placeholder="e.g. Kim or R-008"
+        >
+    </div>
+
+    <div>
+        <label for="status-filter">Filter by status</label>
+        <select id="status-filter">
+            <option value="All">All statuses</option>
+            <option value="Waiting">Waiting</option>
+            <option value="Serving">Serving</option>
+            <option value="Completed">Completed</option>
+        </select>
+    </div>
+</div>
+
+<section class="daily-summary" aria-labelledby="daily-summary-title">
+    <h3 id="daily-summary-title">Daily Registration Summary</h3>
+    <p id="daily-summary-date">Select a date to view the summary.</p>
+
+    <div class="dashboard-stats">
+        <div class="stat-card stat-total">
+            <span>Registered</span>
+            <strong id="daily-total">—</strong>
+        </div>
+        <div class="stat-card stat-waiting">
+            <span>Waiting</span>
+            <strong id="daily-waiting">—</strong>
+        </div>
+        <div class="stat-card stat-serving">
+            <span>Serving</span>
+            <strong id="daily-serving">—</strong>
+        </div>
+        <div class="stat-card stat-completed">
+            <span>Completed</span>
+            <strong id="daily-completed">—</strong>
+        </div>
+    </div>
+
+    <p>Current status of records registered on the selected date.</p>
+</section>
+
+<p id="filter-message" aria-live="polite"></p>
+
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Queue Number</th>
+                            <th>Name</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Date &amp; Time (PH)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queue-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

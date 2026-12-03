@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Queue — Student</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="student.js" defer></script>
+</head>
+<body class="student-page">
+    <main>
+        <header class="student-header">
+            <div class="student-brand">
+                <img
+                    src="/images/school-logo.jpg"
+                    alt="ICCT Colleges logo"
+                    class="school-logo"
+                >
+
+                <div>
+                    <p class="student-eyebrow">ICCT COLLEGES</p>
+                    <h1>Registrar Queue</h1>
+                    <p class="student-subtitle">Student Services</p>
+                </div>
+            </div>
+
+            <a class="student-admin-link" href="/admin.html">
+                Admin Login
+            </a>
+        </header>
+
+        <div class="student-layout">
+            <section class="student-form-panel"
+                     aria-labelledby="registration-title">
+                <p class="student-eyebrow">QUEUE REGISTRATION</p>
+                <h2 id="registration-title">Get your queue number</h2>
+                <p class="student-intro">
+                    Enter your name and select the service you need.
+                </p>
+
+                <label for="student-name">Full name</label>
+                <input
+                    type="text"
+                    id="student-name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="service">Registrar service</label>
+                <select id="service" required>
+                    <option value="">Select a service</option>
+                    <option value="Enrollment">Enrollment</option>
+                    <option value="Transcript of Records">
+                        Transcript of Records
+                    </option>
+                    <option value="Certificate of Enrollment">
+                        Certificate of Enrollment
+                    </option>
+                    <option value="Other Concerns">
+                        Other Concerns
+                    </option>
+                </select>
+
+                <button type="button" id="get-number">
+                    Get a Queue Number
+                </button>
+
+                <div class="student-ticket">
+                    <h3>Your queue details</h3>
+                    <p id="result" aria-live="polite">
+                        Your queue number will appear here.
+                    </p>
+                </div>
+            </section>
+
+            <aside class="student-side-panel">
+                <section id="serving-section">
+                    <h2>Now Serving</h2>
+                    <p id="now-serving" aria-live="polite">
+                        Loading current queue number...
+                    </p>
+                    <p class="serving-note">
+                        Please proceed to the registrar when your
+                        number is called.
+                    </p>
+                </section>
+            </aside>
+        </div>
+
+        <footer class="student-footer">
+            Registrar Queue System · Student Services
+        </footer>
+    </main>
+</body>
+</html>

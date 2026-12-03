@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Registrar Queue</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/login.js" defer></script>
+</head>
+<body class="login-page">
+    <main class="login-card">
+        <img
+             src="/images/school-logo.jpg"
+             alt="ICCT Colleges logo"
+             class="school-logo login-school-logo"
+        >
+        <p class="login-eyebrow">REGISTRAR QUEUE SYSTEM</p>
+
+        <h1>Welcome back.</h1>
+        <p class="login-description">
+            Sign in to manage the registrar queue.
+        </p>
+
+        <form id="login-form" action="/login" method="post">
+            <input type="hidden" id="csrf-token">
+
+            <label for="username">Username</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <div class="password-field">
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+                <button
+                    type="button"
+                    id="toggle-password"
+                    aria-controls="password"
+                    aria-pressed="false"
+                >Show</button>
+            </div>
+
+            <p id="login-message" role="alert"></p>
+
+            <button type="submit" id="sign-in" disabled>
+                Sign in to dashboard
+            </button>
+        </form>
+
+        <p class="login-footer">
+            <a href="/">← Back to student page</a>
+        </p>
+    </main>
+</body>
+</html>]
